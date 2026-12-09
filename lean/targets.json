@@ -24,6 +24,30 @@
           "value": "这个问题确定归一化欧拉系数和各固定样本截点的振荡主项如何随因子幂指数全纯变化。"
         }
       },
+      "review": {
+        "boundary_cases": "N = 1 and τ = 0 are permitted and make the rotation equal to 1. The a = 0 real term is 1 and the corresponding complex correction is zero, so a + 1 starts the correction at exponent 1. Real agreement includes 0 < k < 1. The domains are open at Re k = 0 and k = 0, and any zero of 1 + iτk for nonzero real τ lies on the imaginary axis.",
+        "correspondence": {
+          "conclusion": "The normalized coefficient Cτ and the rotated main term Mτ,N are holomorphic on Re k > 0. For every positive real k, Cτ(k) equals Cτ^real(k) and Mτ,N(k) equals Mτ,N^real(k) at the same τ and N.",
+          "correspondence": "The parameters-and-domain clause matches the quantifiers and positivity hypothesis of wishpool_target_prop and its hymanRightHalfPlane. The positive-real-euler-coefficient clause matches hymanRealGeometricSum and hymanRealCoefficient. The complex-euler-factor clause matches hymanPrimePower, hymanLocalLog, hymanPhase and hymanLocalFactor with the a + 1 reindexing. In order, coefficient-holomorphy and main-term-holomorphy match the AnalyticOnNhd conjuncts for hymanCoefficient and hymanMainTerm. Coefficient-real-agreement and main-term-real-agreement match the two real-to-complex equalities, with the real main term written out in the last conjunct.",
+          "definitions": "For real k > 0 and n ≥ 1, σ_k(n) sums d^k over divisors and g_k(n) = σ_k(n)/n^k. At p^a the ratio is the geometric sum from j = 0 through a. The real coefficient uses the normalized prime factors with weights p^(−a) and denominator 1 + iτk. For the complex coefficient, z = p^(−k) and the local logarithm is Log(1 − z^(a+1)) − Log(1 − z) with the principal branch. The complex factor is one plus the weighted correction exp(iτL) − 1 for a ≥ 1, with the same normalization by 1 − 1/p. The product uses the same denominator and each main term is its coefficient multiplied by exp(iτk log N).",
+          "hypotheses": "The target quantifies over τ : ℝ and N : ℕ with 0 < N. Holomorphy is asserted at complex exponents with positive real part, and both agreement clauses use every real k > 0, coerced to ℂ for the continued functions. The real quantifier on τ includes Hyman’s digit frequencies ℓ·2π/log 10 for ℓ ≥ 1. On the complex domain, |p^(−k)| < 1 places both logarithm arguments in the open right half-plane.",
+          "reviewer": "site-review-ps5PM6PPOVn2T0rG6TO2GtE6J18NR6_F2wL3eZ3tKDU",
+          "scope": "The registration covers the fixed-mode part of the first question in §9.3. It is limited to the normalized coefficient and the finite-cutoff main term at each fixed τ and positive finite N, on the open right half-plane with pointwise agreement along its positive real ray.",
+          "source_statement": "James M. Hyman asks “Can the formula be analytically continued to complex k?” in arXiv:2612.00707v1, §9.3, p. 37. The frozen statement fixes a real frequency τ and a positive integer cutoff N, using the divisor-power sum of §3.2, p. 8, equation (1) on p. 3, equation (7) on p. 9, and equation (9) and Proposition 3.5 on p. 10."
+        },
+        "dependencies": "Hyman’s (1), (7), (9) and Proposition 3.5 give the real formulas and the prime-power identity. The frozen Lean definitions use Nat.Primes, Finset.range, tsum, tprod, Complex.log, Complex.exp and Real.log. At TrureTuring commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5, lines 457–465 of HymanDivisorSumAnalyticContinuation.lean establish the four conjuncts in fixed_mode_analytic_continuation. The proof uses analyticOnNhd_primeProduct and coefficientDenominator_ne_zero for the normalized product, and localFactor_ofReal and coefficient_ofReal for real agreement. Solution.lean pins the commit and applies that declaration to τ, N and 0 < N.",
+        "domains": "The complex variable satisfies 0 < k.re in hymanRightHalfPlane. The two agreement quantifiers have k : ℝ with 0 < k, and cast k to ℂ. The frequency is real, the cutoff is a positive natural number, the factors are indexed by Nat.Primes, and each series is indexed by natural prime-power exponents.",
+        "evidence": {
+          "audit_sha256": "0ef49bf07049e3d2ab5467dfbc987580252b57d236e0984e17e5e7a11441b1aa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e3dc712329afc19be3bf690152de79ac839293b60a7251260a804ae131ab42cb"
+        },
+        "nonvacuity": "The cutoff hypothesis is witnessed by N = 1 and the domain contains every positive real k. The positive-real geometric base is at least 1, the local geometric weights are summable, and on Re k ≥ δ > 0 the complex corrections have a summable prime majorant. Local factor equality identifies the two independently defined prime products on the real ray, and the rotation is defined and nonzero.",
+        "preparer": "site-publication-34af20ea3b3b8037cbbc79ad42bba0633423d257",
+        "reviewer": "site-review-ps5PM6PPOVn2T0rG6TO2GtE6J18NR6_F2wL3eZ3tKDU",
+        "source_sha256": "e65c5d751e4b0be15d2d43fa2f12946e84881cff1b6153633a64d556d241d429",
+        "target_digest": "3c24a5dad73e335784a7acb44d81217eb1d666c320cf826a26da1dbd6a5e06bd"
+      },
       "source": {
         "authors": [
           "James M. Hyman"
@@ -34,7 +58,7 @@
         "revision": "34af20ea3b3b8037cbbc79ad42bba0633423d257",
         "sha256": "e65c5d751e4b0be15d2d43fa2f12946e84881cff1b6153633a64d556d241d429"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3c24a5dad73e335784a7acb44d81217eb1d666c320cf826a26da1dbd6a5e06bd"
     }
   }
