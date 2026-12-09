@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N = 1 and τ = 0 are included. The boundary Re k = 0 and the real value k = 0 are outside the indicated domains.",
+      "clause": "parameters-and-domain",
+      "conclusion": "The parameters are held fixed while varying the complex exponent, and the four assertions must hold for every permitted parameter pair.",
+      "definitions": "The complex domain is the open set hymanRightHalfPlane defined by 0 < k.re. The agreement clauses quantify over real k with 0 < k.",
+      "dependencies": "The right-half-plane predicate is a subset of ℂ. AnalyticOnNhd ℂ is the complex analyticity notion used for each point of that open set.",
+      "hypotheses": "The finite cutoff is positive, so its natural logarithm is taken at a positive argument. The frequency has no sign or integrality requirement.",
+      "nonvacuity": "The hypothesis has witnesses such as N = 1, and the open half-plane contains the full positive real ray.",
+      "quantifiers": "Lean quantifies over every real τ and every natural N, with the explicit hypothesis 0 < N throughout the conjunction.",
+      "scope_and_credit": "Hyman §1.2 uses τ = ℓ·2π/ln 10 for positive integer ℓ. The fixed-frequency registration covers these modes within its real-frequency quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The a = 0 term equals 1 and is included in the real local series. The divisor n = 1 is consistent with the empty prime factorization.",
+      "clause": "positive-real-euler-coefficient",
+      "conclusion": "The factor 1 − 1/p multiplies the sum weighted by p^(-a), and the resulting prime product is divided by 1 + iτk.",
+      "definitions": "The divisors p^j give sigma_k(p^a)/p^(ak) = Σ(j=0…a) p^(-jk) after reversing the finite indices. Lean uses that sum as hymanRealGeometricSum.",
+      "dependencies": "Finset.range (a + 1) gives exactly j = 0 through a. Nat.Primes, tsum and tprod implement the prime index, infinite sum and product.",
+      "hypotheses": "For positive real k all terms of the geometric sum are positive. Thus the complex iτ power of this real base uses its real logarithm.",
+      "nonvacuity": "The prime-power base is at least 1. On the real axis the local geometric weights are summable, and the fixed upstream proof identifies the prime product with the continued one.",
+      "quantifiers": "For each prime p and a ≥ 0 the real definition evaluates g at p^a. The outer product covers all primes and the inner sum covers all natural a.",
+      "scope_and_credit": "Hyman §3.2 defines sigma_k, §3.4 Proposition 3.5 gives the prime-power sum, and §1.2 equation (1) and §3.3 equation (9) specify the normalization and product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a = 0 the logarithms cancel and the phase equals 1. Using a + 1 in the Lean summand starts the correction at the first positive power.",
+      "clause": "complex-euler-factor",
+      "conclusion": "The corrected local series weights phase minus one by p^(-a) for a ≥ 1, multiplies by 1 − 1/p and adds back the normalized constant one.",
+      "definitions": "hymanPrimePower is the positive prime base to exponent −k. hymanLocalLog subtracts the two principal logarithms, and hymanPhase exponentiates iτ times that difference.",
+      "dependencies": "Complex.log and Complex.exp specify the branch and phase in Lean. The pinned file supplies the bounds and the equality between the corrected and original local factors.",
+      "hypotheses": "For Re k > 0 the modulus of z is p^(−Re k) < 1. Both 1 − z and 1 − z^(a+1) lie in the open right half-plane of the logarithm argument.",
+      "nonvacuity": "The geometric p weights sum to (1 − 1/p)⁻¹ before normalization. On Re k ≥ δ > 0 the local corrections have a summable prime majorant.",
+      "quantifiers": "The local construction applies to every prime p, every prime-power index a and every exponent in the open right half-plane.",
+      "scope_and_credit": "The logarithm difference and corrected complex product belong to the fixed-frequency continuation in the TrureTuring dossier. Hyman supplies the real-axis factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When τ = 0 the denominator is 1. The half-plane excludes all possible zeros of 1 + iτk for real nonzero τ, which lie on the imaginary axis.",
+      "clause": "coefficient-holomorphy",
+      "conclusion": "AnalyticOnNhd ℂ for the normalized coefficient on the open half-plane expresses the first holomorphy question exactly.",
+      "definitions": "hymanCoefficient takes the product of hymanLocalFactor over Nat.Primes and divides it by the complex denominator 1 + iτk.",
+      "dependencies": "This conjunct uses the fixed module’s analyticOnNhd_primeProduct and coefficientDenominator_ne_zero via fixed_mode_analytic_continuation.",
+      "hypotheses": "The positive real part gives a smaller neighborhood Re k > δ > 0. On that neighborhood the denominator is nonzero and the Euler corrections have a common summable bound.",
+      "nonvacuity": "The fixed declaration establishes product analyticity by a summable expansion in the local corrections, giving the analytic Euler product used here.",
+      "quantifiers": "For each real τ, the first conjunct asserts complex analyticity at every k with Re k > 0. The quantifier on N has no effect on the coefficient definition.",
+      "scope_and_credit": "The source of the real normalization is Hyman §1.2 equation (1). The holomorphic extension on this half-plane is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 or τ = 0 the exponential factor reduces to 1. The target still uses the same open half-plane in these cases.",
+      "clause": "main-term-holomorphy",
+      "conclusion": "The second conjunct gives holomorphy of the complex finite-cutoff main term appearing in the registered question.",
+      "definitions": "hymanMainTerm is hymanCoefficient multiplied by exp(iτk log N), the complex interpretation of N^(iτk) at fixed positive N.",
+      "dependencies": "Lean forms the rotation with Real.log of the positive natural embedded in ℝ, casts it to ℂ and applies Complex.exp.",
+      "hypotheses": "The fixed N is positive and the coefficient is analytic on the indicated half-plane. The exponential itself is entire in k.",
+      "nonvacuity": "For any positive cutoff the exponential factor is defined and never zero, so the product is a genuine continuation of the prescribed main term.",
+      "quantifiers": "Every real τ and positive natural N gives a function of k whose analyticity is asserted at each point of the open right half-plane.",
+      "scope_and_credit": "Hyman §3.3 equation (7) has the positive sign in N^(ikℓα). This obligation concerns its fixed-cutoff leading term and comes from the TrureTuring continuation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes 0 < k < 1. Hyman’s stronger k ≥ 1 in Proposition 3.5 serves the quantitative error bound, while Theorem 3.2 uses k > 0.",
+      "clause": "coefficient-real-agreement",
+      "conclusion": "Pointwise equality over the whole positive real axis identifies the continued normalized coefficient with the original positive-real formula.",
+      "definitions": "The left side uses hymanCoefficient from the complex Euler factors. The right side uses hymanRealCoefficient from the real geometric sums and original weighting.",
+      "dependencies": "The pinned proof uses the geometric sum and principal logarithm identities, followed by localFactor_ofReal and coefficient_ofReal.",
+      "hypotheses": "When k is positive real, p^(−k) lies in (0,1), so both logarithm arguments are positive real and the logarithm difference equals log g_k(p^a).",
+      "nonvacuity": "The equality compares two separately defined coefficients. Matching actual prime factors and the shared denominator identifies the two prime products.",
+      "quantifiers": "The quantified k ranges over all positive real numbers and is embedded in ℂ when the continued coefficient is evaluated.",
+      "scope_and_credit": "The agreement is with Hyman’s equation (1) and the real product in equation (9), specialized to divisor power sums and the fixed frequency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the log factor is zero. Agreement is pointwise at positive k throughout the real ray inside the complex domain.",
+      "clause": "main-term-real-agreement",
+      "conclusion": "The final equality specializes the holomorphic main term back to Hyman’s main term at each positive real k and the same finite N.",
+      "definitions": "The right side writes out M_real as the normalized real-axis coefficient multiplied by exp(iτk log N), with all factors evaluated at the same cutoff.",
+      "dependencies": "The defining equation for hymanMainTerm and the coefficient agreement are the two inputs. The pinned theorem contains the resulting equality as its fourth conjunct.",
+      "hypotheses": "A positive real k gives the coefficient equality, and a positive N makes the real logarithm used in the rotation agree with the positive-base power.",
+      "nonvacuity": "The rotation can be evaluated at any fixed positive N and is nonzero, so this equality recovers the prescribed rotated coefficient.",
+      "quantifiers": "For every fixed real τ and positive natural N, every real k > 0 is independently covered by the equality in the fourth conjunct.",
+      "scope_and_credit": "This recovers the explicit leading term of Hyman §3.3 equation (7) at the original digit frequencies, with the analytic continuation credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e3dc712329afc19be3bf690152de79ac839293b60a7251260a804ae131ab42cb",
+  "repository": "lean4human/L4H-20261209-125543-168D-HymanDivisorSumAnalyticContinuation",
+  "reviewer_operation": "site-review-ps5PM6PPOVn2T0rG6TO2GtE6J18NR6_F2wL3eZ3tKDU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README registers Hyman’s first question in §9.3 for one frequency and a fixed positive sample cutoff. The shared parameter and Euler-product clauses account for the open right half-plane, the prime-power divisor sum, the principal-log continuation and the normalization. The four concluding clauses cover the holomorphy of each of the two functions and both equalities at every positive real exponent. The real formulas are Hyman’s equations (1), (7) and (9), with the prime-power identity from Proposition 3.5. A fixed real τ covers the paper’s discrete digit frequencies. The fixed TrureTuring declaration establishes all four clauses for the recorded scope.",
+  "source_digest": "e65c5d751e4b0be15d2d43fa2f12946e84881cff1b6153633a64d556d241d429",
+  "target_id": "proposition"
+}
