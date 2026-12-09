@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-125543-168D-HymanDivisorSumAnalyticContinuation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $k>0$ real and $n\\ge 1$, let $\\sigma_k(n)=\\sum_{d\\mid n}d^k$ and $g_k(n)=\\sigma_k(n)/n^k$. At a prime power, $g_k(p^a)=\\sum_{j=0}^{a}p^{-jk}$. Fix a real frequency $\\tau$ and a positive integer $N$. Define the normalized coefficient and rotated main term on the positive real axis by\n$$\nC_\\tau^{\\mathrm{real}}(k)=\\frac{1}{1+i\\tau k}\n\\prod_p\\left[\\left(1-\\frac1p\\right)\\sum_{a=0}^{\\infty}\\frac{g_k(p^a)^{i\\tau}}{p^a}\\right],\n\\qquad\nM_{\\tau,N}^{\\mathrm{real}}(k)=e^{i\\tau k\\log N}C_\\tau^{\\mathrm{real}}(k).\n$$\nFor complex $k$ with $\\operatorname{Re} k>0$, use\n$$\n\\begin{aligned}\nz_p(k)&=p^{-k},&\nL_{p,a}(k)&=\\operatorname{Log}(1-z_p(k)^{a+1})-\\operatorname{Log}(1-z_p(k)),\\\\\nE_{\\tau,p}(k)&=1+\\left(1-\\frac1p\\right)\\sum_{a=1}^{\\infty}\n \\frac{e^{i\\tau L_{p,a}(k)}-1}{p^a},\\\\\nC_\\tau(k)&=\\frac{\\prod_p E_{\\tau,p}(k)}{1+i\\tau k},&\nM_{\\tau,N}(k)&=e^{i\\tau k\\log N}C_\\tau(k).\n\\end{aligned}\n$$\nAre $C_\\tau$ and $M_{\\tau,N}$ holomorphic on $\\operatorname{Re} k>0$ and, for every positive real $k$, equal respectively to $C_\\tau^{\\mathrm{real}}(k)$ and $M_{\\tau,N}^{\\mathrm{real}}(k)$? In Hyman’s base-ten digit modes $\\tau=\\ell\\,2\\pi/\\log 10$ for $\\ell\\ge 1$.",
+          "title": "Hyman’s analytic continuation question for fixed Fourier modes of divisor power sums",
+          "value": "This identifies a holomorphic function of the divisor exponent for the normalized Euler coefficient and for the oscillatory main term at each fixed sample cutoff."
+        },
+        "zh": {
+          "statement": "对正实数 $k$ 和正整数 $n$，令 $\\sigma_k(n)=\\sum_{d\\mid n}d^k$ 且 $g_k(n)=\\sigma_k(n)/n^k$。对素数幂有 $g_k(p^a)=\\sum_{j=0}^{a}p^{-jk}$。任取实频率 $\\tau$ 和正整数 $N$，在正实轴上定义归一化系数与旋转主项为\n$$\nC_\\tau^{\\mathrm{real}}(k)=\\frac{1}{1+i\\tau k}\n\\prod_p\\left[\\left(1-\\frac1p\\right)\\sum_{a=0}^{\\infty}\\frac{g_k(p^a)^{i\\tau}}{p^a}\\right],\n\\qquad\nM_{\\tau,N}^{\\mathrm{real}}(k)=e^{i\\tau k\\log N}C_\\tau^{\\mathrm{real}}(k).\n$$\n对满足 $\\operatorname{Re} k>0$ 的复数 $k$，采用以下公式。\n$$\n\\begin{aligned}\nz_p(k)&=p^{-k},&\nL_{p,a}(k)&=\\operatorname{Log}(1-z_p(k)^{a+1})-\\operatorname{Log}(1-z_p(k)),\\\\\nE_{\\tau,p}(k)&=1+\\left(1-\\frac1p\\right)\\sum_{a=1}^{\\infty}\n \\frac{e^{i\\tau L_{p,a}(k)}-1}{p^a},\\\\\nC_\\tau(k)&=\\frac{\\prod_p E_{\\tau,p}(k)}{1+i\\tau k},&\nM_{\\tau,N}(k)&=e^{i\\tau k\\log N}C_\\tau(k).\n\\end{aligned}\n$$\n问 $C_\\tau$ 与 $M_{\\tau,N}$ 是否都在右半平面 $\\operatorname{Re} k>0$ 上全纯，并在每个正实数 $k$ 上分别等于 $C_\\tau^{\\mathrm{real}}(k)$ 和 $M_{\\tau,N}^{\\mathrm{real}}(k)$？Hyman 的十进制首位数字模态取 $\\tau=\\ell\\,2\\pi/\\log 10$，其中 $\\ell\\ge 1$。",
+          "title": "Hyman 因子幂和单个傅里叶模态的解析延拓问题",
+          "value": "这个问题确定归一化欧拉系数和各固定样本截点的振荡主项如何随因子幂指数全纯变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "James M. Hyman"
+        ],
+        "locator": "arXiv:2612.00707v1, §9.3, p. 37, first question, “Can the formula be analytically continued to complex k?” The registered case fixes a Fourier frequency, a positive integer N and the right half-plane.",
+        "path": "README.md",
+        "prior_credit": "James M. Hyman posed the question and gave the positive-real formulas. TrureTuring contributors supplied the fixed-frequency right-half-plane continuation and the two positive-real agreement identities.",
+        "revision": "34af20ea3b3b8037cbbc79ad42bba0633423d257",
+        "sha256": "e65c5d751e4b0be15d2d43fa2f12946e84881cff1b6153633a64d556d241d429"
+      },
+      "state": "preparing",
+      "target_digest": "3c24a5dad73e335784a7acb44d81217eb1d666c320cf826a26da1dbd6a5e06bd"
+    }
+  }
 }
