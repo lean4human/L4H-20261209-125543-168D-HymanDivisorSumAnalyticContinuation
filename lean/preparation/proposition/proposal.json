@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a real frequency $\\tau$ and a positive integer $N$.",
+      "id": "parameters-and-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (τ : ℝ) (N : ℕ), 0 < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k>0$ real and $n\\ge 1$, let $\\sigma_k(n)=\\sum_{d\\mid n}d^k$ and $g_k(n)=\\sigma_k(n)/n^k$. At a prime power, $g_k(p^a)=\\sum_{j=0}^{a}p^{-jk}$. Fix a real frequency $\\tau$ and a positive integer $N$. Define the normalized coefficient and rotated main term on the positive real axis by\n$$\nC_\\tau^{\\mathrm{real}}(k)=\\frac{1}{1+i\\tau k}\n\\prod_p\\left[\\left(1-\\frac1p\\right)\\sum_{a=0}^{\\infty}\\frac{g_k(p^a)^{i\\tau}}{p^a}\\right],\n\\qquad\nM_{\\tau,N}^{\\mathrm{real}}(k)=e^{i\\tau k\\log N}C_\\tau^{\\mathrm{real}}(k).",
+      "id": "positive-real-euler-coefficient",
+      "lean_fragment": "noncomputable def hymanRealCoefficient (τ k : ℝ) : ℂ :=\n  (∏' p : Nat.Primes, (1 - 1 / (p.val : ℂ)) *\n    ∑' a : ℕ, (hymanRealGeometricSum p a k : ℂ) ^ ((τ : ℂ) * Complex.I) /\n      (p.val : ℂ) ^ a) / (1 + (τ : ℂ) * Complex.I * (k : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For complex $k$ with $\\operatorname{Re} k>0$, use\n$$\n\\begin{aligned}\nz_p(k)&=p^{-k},&\nL_{p,a}(k)&=\\operatorname{Log}(1-z_p(k)^{a+1})-\\operatorname{Log}(1-z_p(k)),\\\\\nE_{\\tau,p}(k)&=1+\\left(1-\\frac1p\\right)\\sum_{a=1}^{\\infty}\n \\frac{e^{i\\tau L_{p,a}(k)}-1}{p^a},\\\\",
+      "id": "complex-euler-factor",
+      "lean_fragment": "private noncomputable def hymanPrimePower (p : Nat.Primes) (k : ℂ) : ℂ :=\n  (p.val : ℂ) ^ (-k)\n\nprivate noncomputable def hymanLocalLog (p : Nat.Primes) (a : ℕ) (k : ℂ) : ℂ :=\n  Complex.log (1 - hymanPrimePower p k ^ (a + 1)) -\n    Complex.log (1 - hymanPrimePower p k)\n\nprivate noncomputable def hymanRealGeometricSum (p : Nat.Primes) (a : ℕ) (k : ℝ) : ℝ :=\n  ∑ j ∈ Finset.range (a + 1), (p.val : ℝ) ^ (-((j : ℝ) * k))\n\nprivate noncomputable def hymanReciprocalPrime (p : Nat.Primes) : ℝ := (p.val : ℝ)⁻¹\n\nprivate noncomputable def hymanPhase (τ : ℝ) (p : Nat.Primes) (a : ℕ) (k : ℂ) : ℂ :=\n  Complex.exp ((τ : ℂ) * Complex.I * hymanLocalLog p a k)\n\n/-- Subtract the phase at 0 and sum the resulting correction starting at exponent 1. -/\nprivate noncomputable def hymanLocalFactor (τ : ℝ) (p : Nat.Primes) (k : ℂ) : ℂ :=\n  1 + (1 - (hymanReciprocalPrime p : ℂ)) *\n    ∑' a : ℕ, (hymanReciprocalPrime p : ℂ) ^ (a + 1) * (hymanPhase τ p (a + 1) k - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_\\tau(k)&=\\frac{\\prod_p E_{\\tau,p}(k)}{1+i\\tau k},&\nM_{\\tau,N}(k)&=e^{i\\tau k\\log N}C_\\tau(k).\n\\end{aligned}\n$$\nAre $C_\\tau$ and $M_{\\tau,N}$ holomorphic on $\\operatorname{Re} k>0$ and, for every positive real $k$, equal respectively to $C_\\tau^{\\mathrm{real}}(k)$ and $M_{\\tau,N}^{\\mathrm{real}}(k)$? In Hyman’s base-ten digit modes $\\tau=\\ell\\,2\\pi/\\log 10$ for $\\ell\\ge 1$.",
+      "id": "coefficient-holomorphy",
+      "lean_fragment": "AnalyticOnNhd ℂ (hymanCoefficient τ) hymanRightHalfPlane ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M_{\\tau,N}(k)&=e^{i\\tau k\\log N}C_\\tau(k).\n\\end{aligned}\n$$\nAre $C_\\tau$ and $M_{\\tau,N}$ holomorphic on $\\operatorname{Re} k>0$ and, for every positive real $k$, equal respectively to $C_\\tau^{\\mathrm{real}}(k)$ and $M_{\\tau,N}^{\\mathrm{real}}(k)$? In Hyman’s base-ten digit modes $\\tau=\\ell\\,2\\pi/\\log 10$ for $\\ell\\ge 1$.",
+      "id": "main-term-holomorphy",
+      "lean_fragment": "AnalyticOnNhd ℂ (hymanMainTerm τ N) hymanRightHalfPlane ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive real $k$, equal respectively to $C_\\tau^{\\mathrm{real}}(k)$ and $M_{\\tau,N}^{\\mathrm{real}}(k)$?",
+      "id": "coefficient-real-agreement",
+      "lean_fragment": "(∀ k : ℝ, 0 < k → hymanCoefficient τ (k : ℂ) = hymanRealCoefficient τ k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive real $k$, equal respectively to $C_\\tau^{\\mathrm{real}}(k)$ and $M_{\\tau,N}^{\\mathrm{real}}(k)$?",
+      "id": "main-term-real-agreement",
+      "lean_fragment": "    (∀ k : ℝ, 0 < k → hymanMainTerm τ N (k : ℂ) =\n      Complex.exp ((τ : ℂ) * Complex.I * (k : ℂ) * (Real.log (N : ℝ) : ℂ)) *\n        hymanRealCoefficient τ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-34af20ea3b3b8037cbbc79ad42bba0633423d257",
+  "reading": {
+    "en": {
+      "contribution": "For each real frequency τ and positive integer N, the principal-logarithm Euler product gives a holomorphic normalized coefficient on Re k > 0. Multiplication by exp(iτk log N) gives a holomorphic main term on the same domain. At every real k > 0, the two functions recover the corresponding positive-real formulas in (1), (7) and (9).",
+      "credit": "James M. Hyman posed the question and gave the positive-real formulas. TrureTuring contributors supplied the fixed-frequency right-half-plane continuation and the two positive-real agreement identities.",
+      "motivation": "In the first question of §9.3, p. 37 of arXiv:2612.00707v1, James M. Hyman asks whether the divisor-sum formula can be analytically continued to complex exponents. The registered case concerns the normalized Euler coefficient and oscillatory main term for one fixed Fourier frequency and a fixed positive sample cutoff.",
+      "statement": "For $k>0$ real and $n\\ge 1$, let $\\sigma_k(n)=\\sum_{d\\mid n}d^k$ and $g_k(n)=\\sigma_k(n)/n^k$. At a prime power, $g_k(p^a)=\\sum_{j=0}^{a}p^{-jk}$. Fix a real frequency $\\tau$ and a positive integer $N$. Define the normalized coefficient and rotated main term on the positive real axis by\n$$\nC_\\tau^{\\mathrm{real}}(k)=\\frac{1}{1+i\\tau k}\n\\prod_p\\left[\\left(1-\\frac1p\\right)\\sum_{a=0}^{\\infty}\\frac{g_k(p^a)^{i\\tau}}{p^a}\\right],\n\\qquad\nM_{\\tau,N}^{\\mathrm{real}}(k)=e^{i\\tau k\\log N}C_\\tau^{\\mathrm{real}}(k).\n$$\nFor complex $k$ with $\\operatorname{Re} k>0$, use\n$$\n\\begin{aligned}\nz_p(k)&=p^{-k},&\nL_{p,a}(k)&=\\operatorname{Log}(1-z_p(k)^{a+1})-\\operatorname{Log}(1-z_p(k)),\\\\\nE_{\\tau,p}(k)&=1+\\left(1-\\frac1p\\right)\\sum_{a=1}^{\\infty}\n \\frac{e^{i\\tau L_{p,a}(k)}-1}{p^a},\\\\\nC_\\tau(k)&=\\frac{\\prod_p E_{\\tau,p}(k)}{1+i\\tau k},&\nM_{\\tau,N}(k)&=e^{i\\tau k\\log N}C_\\tau(k).\n\\end{aligned}\n$$\nAre $C_\\tau$ and $M_{\\tau,N}$ holomorphic on $\\operatorname{Re} k>0$ and, for every positive real $k$, equal respectively to $C_\\tau^{\\mathrm{real}}(k)$ and $M_{\\tau,N}^{\\mathrm{real}}(k)$? In Hyman’s base-ten digit modes $\\tau=\\ell\\,2\\pi/\\log 10$ for $\\ell\\ge 1$.",
+      "title": "Hyman’s analytic continuation question for fixed Fourier modes of divisor power sums"
+    },
+    "zh": {
+      "contribution": "对每个实频率 τ 和正整数 N，用主值复对数构造的欧拉乘积给出 Re k > 0 上的全纯归一化系数。乘以 exp(iτk log N) 得到同一半平面上的全纯主项。对每个正实 k，两者分别与式 (1)、(7)、(9) 给出的相应实轴公式逐点吻合。",
+      "credit": "James M. Hyman 提出问题并给出正实轴公式。TrureTuring 贡献者给出固定频率在右半平面上的形式化解析延拓及两条正实轴吻合等式。",
+      "motivation": "James M. Hyman 在 arXiv:2612.00707v1 第 37 页第 9.3 节首问中询问，因子幂和公式能否解析延拓到复指数。登记的子问题关注一个固定傅里叶频率和一个固定正样本截点下的归一化欧拉系数与振荡主项。",
+      "statement": "对正实数 $k$ 和正整数 $n$，令 $\\sigma_k(n)=\\sum_{d\\mid n}d^k$ 且 $g_k(n)=\\sigma_k(n)/n^k$。对素数幂有 $g_k(p^a)=\\sum_{j=0}^{a}p^{-jk}$。任取实频率 $\\tau$ 和正整数 $N$，在正实轴上定义归一化系数与旋转主项为\n$$\nC_\\tau^{\\mathrm{real}}(k)=\\frac{1}{1+i\\tau k}\n\\prod_p\\left[\\left(1-\\frac1p\\right)\\sum_{a=0}^{\\infty}\\frac{g_k(p^a)^{i\\tau}}{p^a}\\right],\n\\qquad\nM_{\\tau,N}^{\\mathrm{real}}(k)=e^{i\\tau k\\log N}C_\\tau^{\\mathrm{real}}(k).\n$$\n对满足 $\\operatorname{Re} k>0$ 的复数 $k$，采用以下公式。\n$$\n\\begin{aligned}\nz_p(k)&=p^{-k},&\nL_{p,a}(k)&=\\operatorname{Log}(1-z_p(k)^{a+1})-\\operatorname{Log}(1-z_p(k)),\\\\\nE_{\\tau,p}(k)&=1+\\left(1-\\frac1p\\right)\\sum_{a=1}^{\\infty}\n \\frac{e^{i\\tau L_{p,a}(k)}-1}{p^a},\\\\\nC_\\tau(k)&=\\frac{\\prod_p E_{\\tau,p}(k)}{1+i\\tau k},&\nM_{\\tau,N}(k)&=e^{i\\tau k\\log N}C_\\tau(k).\n\\end{aligned}\n$$\n问 $C_\\tau$ 与 $M_{\\tau,N}$ 是否都在右半平面 $\\operatorname{Re} k>0$ 上全纯，并在每个正实数 $k$ 上分别等于 $C_\\tau^{\\mathrm{real}}(k)$ 和 $M_{\\tau,N}^{\\mathrm{real}}(k)$？Hyman 的十进制首位数字模态取 $\\tau=\\ell\\,2\\pi/\\log 10$，其中 $\\ell\\ge 1$。",
+      "title": "Hyman 因子幂和单个傅里叶模态的解析延拓问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-125543-168D-HymanDivisorSumAnalyticContinuation",
+  "review_scope": {
+    "boundary_cases": "N = 1 and τ = 0 are permitted and make the rotation equal to 1. The a = 0 real term is 1 and the corresponding complex correction is zero, so a + 1 starts the correction at exponent 1. Real agreement includes 0 < k < 1. The domains are open at Re k = 0 and k = 0, and any zero of 1 + iτk for nonzero real τ lies on the imaginary axis.",
+    "correspondence": {
+      "conclusion": "The normalized coefficient Cτ and the rotated main term Mτ,N are holomorphic on Re k > 0. For every positive real k, Cτ(k) equals Cτ^real(k) and Mτ,N(k) equals Mτ,N^real(k) at the same τ and N.",
+      "correspondence": "The parameters-and-domain clause matches the quantifiers and positivity hypothesis of wishpool_target_prop and its hymanRightHalfPlane. The positive-real-euler-coefficient clause matches hymanRealGeometricSum and hymanRealCoefficient. The complex-euler-factor clause matches hymanPrimePower, hymanLocalLog, hymanPhase and hymanLocalFactor with the a + 1 reindexing. In order, coefficient-holomorphy and main-term-holomorphy match the AnalyticOnNhd conjuncts for hymanCoefficient and hymanMainTerm. Coefficient-real-agreement and main-term-real-agreement match the two real-to-complex equalities, with the real main term written out in the last conjunct.",
+      "definitions": "For real k > 0 and n ≥ 1, σ_k(n) sums d^k over divisors and g_k(n) = σ_k(n)/n^k. At p^a the ratio is the geometric sum from j = 0 through a. The real coefficient uses the normalized prime factors with weights p^(−a) and denominator 1 + iτk. For the complex coefficient, z = p^(−k) and the local logarithm is Log(1 − z^(a+1)) − Log(1 − z) with the principal branch. The complex factor is one plus the weighted correction exp(iτL) − 1 for a ≥ 1, with the same normalization by 1 − 1/p. The product uses the same denominator and each main term is its coefficient multiplied by exp(iτk log N).",
+      "hypotheses": "The target quantifies over τ : ℝ and N : ℕ with 0 < N. Holomorphy is asserted at complex exponents with positive real part, and both agreement clauses use every real k > 0, coerced to ℂ for the continued functions. The real quantifier on τ includes Hyman’s digit frequencies ℓ·2π/log 10 for ℓ ≥ 1. On the complex domain, |p^(−k)| < 1 places both logarithm arguments in the open right half-plane.",
+      "reviewer": "site-review-ps5PM6PPOVn2T0rG6TO2GtE6J18NR6_F2wL3eZ3tKDU",
+      "scope": "The registration covers the fixed-mode part of the first question in §9.3. It is limited to the normalized coefficient and the finite-cutoff main term at each fixed τ and positive finite N, on the open right half-plane with pointwise agreement along its positive real ray.",
+      "source_statement": "James M. Hyman asks “Can the formula be analytically continued to complex k?” in arXiv:2612.00707v1, §9.3, p. 37. The frozen statement fixes a real frequency τ and a positive integer cutoff N, using the divisor-power sum of §3.2, p. 8, equation (1) on p. 3, equation (7) on p. 9, and equation (9) and Proposition 3.5 on p. 10."
+    },
+    "dependencies": "Hyman’s (1), (7), (9) and Proposition 3.5 give the real formulas and the prime-power identity. The frozen Lean definitions use Nat.Primes, Finset.range, tsum, tprod, Complex.log, Complex.exp and Real.log. At TrureTuring commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5, lines 457–465 of HymanDivisorSumAnalyticContinuation.lean establish the four conjuncts in fixed_mode_analytic_continuation. The proof uses analyticOnNhd_primeProduct and coefficientDenominator_ne_zero for the normalized product, and localFactor_ofReal and coefficient_ofReal for real agreement. Solution.lean pins the commit and applies that declaration to τ, N and 0 < N.",
+    "domains": "The complex variable satisfies 0 < k.re in hymanRightHalfPlane. The two agreement quantifiers have k : ℝ with 0 < k, and cast k to ℂ. The frequency is real, the cutoff is a positive natural number, the factors are indexed by Nat.Primes, and each series is indexed by natural prime-power exponents.",
+    "nonvacuity": "The cutoff hypothesis is witnessed by N = 1 and the domain contains every positive real k. The positive-real geometric base is at least 1, the local geometric weights are summable, and on Re k ≥ δ > 0 the complex corrections have a summable prime majorant. Local factor equality identifies the two independently defined prime products on the real ray, and the rotation is defined and nonzero.",
+    "preparer": "site-publication-34af20ea3b3b8037cbbc79ad42bba0633423d257",
+    "reviewer": "site-review-ps5PM6PPOVn2T0rG6TO2GtE6J18NR6_F2wL3eZ3tKDU",
+    "source_sha256": "e65c5d751e4b0be15d2d43fa2f12946e84881cff1b6153633a64d556d241d429",
+    "target_digest": "3c24a5dad73e335784a7acb44d81217eb1d666c320cf826a26da1dbd6a5e06bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "James M. Hyman"
+    ],
+    "locator": "arXiv:2612.00707v1, §9.3, p. 37, first question, “Can the formula be analytically continued to complex k?” The registered case fixes a Fourier frequency, a positive integer N and the right half-plane.",
+    "path": "README.md",
+    "prior_credit": "James M. Hyman posed the question and gave the positive-real formulas. TrureTuring contributors supplied the fixed-frequency right-half-plane continuation and the two positive-real agreement identities.",
+    "revision": "34af20ea3b3b8037cbbc79ad42bba0633423d257",
+    "sha256": "e65c5d751e4b0be15d2d43fa2f12946e84881cff1b6153633a64d556d241d429"
+  },
+  "source_digest": "e65c5d751e4b0be15d2d43fa2f12946e84881cff1b6153633a64d556d241d429",
+  "sources": {
+    "README.md": {
+      "sha256": "e65c5d751e4b0be15d2d43fa2f12946e84881cff1b6153633a64d556d241d429"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Deriv\nimport Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Topology.Algebra.InfiniteSum.Ring\n\nopen scoped BigOperators\n\ndef hymanRightHalfPlane : Set ℂ := {k | (0 : ℝ) < k.re}\n\nprivate noncomputable def hymanPrimePower (p : Nat.Primes) (k : ℂ) : ℂ :=\n  (p.val : ℂ) ^ (-k)\n\nprivate noncomputable def hymanLocalLog (p : Nat.Primes) (a : ℕ) (k : ℂ) : ℂ :=\n  Complex.log (1 - hymanPrimePower p k ^ (a + 1)) -\n    Complex.log (1 - hymanPrimePower p k)\n\nprivate noncomputable def hymanRealGeometricSum (p : Nat.Primes) (a : ℕ) (k : ℝ) : ℝ :=\n  ∑ j ∈ Finset.range (a + 1), (p.val : ℝ) ^ (-((j : ℝ) * k))\n\nprivate noncomputable def hymanReciprocalPrime (p : Nat.Primes) : ℝ := (p.val : ℝ)⁻¹\n\nprivate noncomputable def hymanPhase (τ : ℝ) (p : Nat.Primes) (a : ℕ) (k : ℂ) : ℂ :=\n  Complex.exp ((τ : ℂ) * Complex.I * hymanLocalLog p a k)\n\n/-- Subtract the phase at 0 and sum the resulting correction starting at exponent 1. -/\nprivate noncomputable def hymanLocalFactor (τ : ℝ) (p : Nat.Primes) (k : ℂ) : ℂ :=\n  1 + (1 - (hymanReciprocalPrime p : ℂ)) *\n    ∑' a : ℕ, (hymanReciprocalPrime p : ℂ) ^ (a + 1) * (hymanPhase τ p (a + 1) k - 1)\n\n/-- The complex Euler coefficient including the factor `(1 + iτk)⁻¹`. -/\nnoncomputable def hymanCoefficient (τ : ℝ) (k : ℂ) : ℂ :=\n  (∏' p : Nat.Primes, hymanLocalFactor τ p k) / (1 + (τ : ℂ) * Complex.I * k)\n\n/-- The coefficient of the real-parameter formula at frequency `τ`. -/\nnoncomputable def hymanRealCoefficient (τ k : ℝ) : ℂ :=\n  (∏' p : Nat.Primes, (1 - 1 / (p.val : ℂ)) *\n    ∑' a : ℕ, (hymanRealGeometricSum p a k : ℂ) ^ ((τ : ℂ) * Complex.I) /\n      (p.val : ℂ) ^ a) / (1 + (τ : ℂ) * Complex.I * (k : ℂ))\n\nnoncomputable def hymanMainTerm (τ : ℝ) (N : ℕ) (k : ℂ) : ℂ :=\n  Complex.exp ((τ : ℂ) * Complex.I * k * (Real.log (N : ℝ) : ℂ)) * hymanCoefficient τ k\n\n/-- Fixed-frequency case of Hyman's continuation question, arXiv:2612.00707v1, §9.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (τ : ℝ) (N : ℕ), 0 < N →\n    AnalyticOnNhd ℂ (hymanCoefficient τ) hymanRightHalfPlane ∧\n    AnalyticOnNhd ℂ (hymanMainTerm τ N) hymanRightHalfPlane ∧\n    (∀ k : ℝ, 0 < k → hymanCoefficient τ (k : ℂ) = hymanRealCoefficient τ k) ∧\n    (∀ k : ℝ, 0 < k → hymanMainTerm τ N (k : ℂ) =\n      Complex.exp ((τ : ℂ) * Complex.I * (k : ℂ) * (Real.log (N : ℝ) : ℂ)) *\n        hymanRealCoefficient τ k)\n",
+    "state": "preparing",
+    "target_digest": "3c24a5dad73e335784a7acb44d81217eb1d666c320cf826a26da1dbd6a5e06bd"
+  },
+  "target_id": "proposition"
+}
